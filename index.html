@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steve W’s Countdown</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#12262b;--mut:#51666b;--acc:#0b7a75;--gold:#b87a00;--line:#cfdcd8;--hid:#d4dfdc;--hid2:#c6d4d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e191c;--card:#16262a;--ink:#e8f1ef;--mut:#9db3b0;--acc:#4cc9c0;--gold:#f0b429;--line:#26393d;--hid:#1d3034;--hid2:#243a3f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e191c;--card:#16262a;--ink:#e8f1ef;--mut:#9db3b0;--acc:#4cc9c0;--gold:#f0b429;--line:#26393d;--hid:#1d3034;--hid2:#243a3f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+h1,h2,.n,blockquote{font-family:Rockwell,"Roboto Slab",Georgia,serif}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.1;margin:0 0 6px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 22px;max-width:60ch}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.counts .card{margin:0}
+.n{font-size:clamp(3.6rem,15vw,5.6rem);font-weight:700;line-height:1;color:var(--acc)}
+#c2 .n{color:var(--gold)}
+.l{font-weight:600;margin-top:4px}
+.d{color:var(--mut);font-size:.92rem}
+blockquote{margin:0;font-size:clamp(1.25rem,4.5vw,1.7rem);line-height:1.35;max-width:34ch}
+canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.22)}
+blockquote+blockquote{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ah{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.ah h2{margin:0}
+#hb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;cursor:pointer;margin:0}
+.wh{position:relative;width:min(100%,340px);margin:14px auto 6px}
+#wc{border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.28);cursor:pointer}
+.pt{position:absolute;top:-8px;left:50%;transform:translateX(-50%);border:13px solid transparent;border-top:24px solid var(--ink);border-bottom:0;z-index:2}
+.ctr{text-align:center}
+#sp{background:var(--acc);color:var(--card);border:0;border-radius:24px;padding:10px 26px;font-weight:700;font-size:1.05rem;cursor:pointer;margin:0}
+#sp:disabled{opacity:.45;cursor:default}
+#rv{margin-top:8px}#rv blockquote small{display:block;font:600 .8rem system-ui,sans-serif;color:var(--gold);margin-bottom:2px}
+#hs{margin-top:14px;max-height:340px;overflow:auto;border-top:1px solid var(--line)}
+.he{padding:10px 0;border-bottom:1px solid var(--line)}.he p{margin:4px 0 0}
+.info{color:var(--mut);font-size:.9rem;margin:12px 0 0}
+details{color:var(--mut);font-size:.9rem}
+input,button{font:inherit;padding:4px 8px;margin-right:6px}
+</style></head><body><main>
+<header>
+<h1>Steve W’s Countdown</h1>
+<p class="sub">Thank you for everything, Steve. Here’s how long we’ve got left to say it.</p>
+</header>
+<section class="counts">
+<div class="card" id="c1"><div class="n" id="n1"></div><div class="l" id="l1"></div><div class="d" id="d1"></div></div>
+<div class="card" id="c2"><div class="n" id="n2"></div><div class="l" id="l2"></div><div class="d" id="d2"></div></div>
+</section>
+<section class="card"><div class="ah"><h2>Wheel of Wit</h2><button id="hb">History</button></div>
+<div class="wh"><i class="pt"></i><canvas id="wc" width="600" height="600"></canvas></div>
+<p class="ctr"><button id="sp">Spin the wheel</button></p><p class="info ctr" id="sl"></p>
+<div id="rv"></div><div id="hs" hidden></div></section>
+<section class="card"><h2 id="pt"></h2><canvas id="cv" width="960" height="480"></canvas><p class="info" id="pi"></p></section>
+
+</main>
+<script>
+const A=["Small steps still count as progress. Take one today.","You’ve solved harder problems than today’s. You’ve got this.","A good day starts with a good attitude. Choose yours.","Thank someone today. It costs nothing and lands well.","Done is good. Done well is better.","Steve’s career is proof that showing up every day adds up.","Be the colleague you’d want to ring at 4:55 on a Friday.","Your patience is helping someone who has no idea how much.","Take the lunch break. Everything will still be broken afterwards.","Every expert was once a beginner who kept asking questions.",
+"Today’s challenge is tomorrow’s story. Make it a good one.","Kindness is contagious. Pass it on.","You don’t have to know everything, just who to ask.","Mistakes mean you’re doing something. Learn, fix, move on.","Celebrate the quiet wins, like the ticket nobody had to chase.","Decades of experience are hard to replace. Soak up what Steve knows while you can.","Progress, not perfection.","Ask the second question. The answer is often hiding there.","Good teams run on small favours. Do one today.","It’s okay to be proud of work nobody noticed.",
+"A calm voice is a powerful tool. Use it today.","You’ve survived every bad day so far. Perfect record.","Listen first. Most problems announce themselves.","Be generous with credit and slow with blame.","Tidy one small thing today. Future you will say thanks.","Every “thank you” you’ve received was earned.","Learn one new thing this week, even a small one.","The best teams share what they know. Steve certainly has.","You’re doing better than you think.","Take a breath before you reply. It’s free and it works.",
+"Not every fire is yours to fight. Choose wisely.","Help someone today without being asked.","Your work makes other people’s work possible.","Rest is part of the job. So is stepping away from the screen.","Be curious. Curiosity fixes more than coffee does.","A good handover is a gift. Write one worth reading.","Steve proves that the best people make hard things look routine.","Share the win, own the mistake, move on.","Today is a fresh queue. Make a start.","Someone is quietly grateful for you right now.",
+"Slow is smooth, and smooth is fast.","Do the kind thing even when you’re busy.","Your experience matters, and so does your curiosity.","Stay humble, stay curious, stay kind.","Look back at how much you’ve learned this year.","A little humour makes a long day shorter.","Check in on a colleague today. Mean it.","Not knowing yet is the first step to knowing.","Good work is quiet. It still counts.","Leave things a bit better than you found them.",
+"Everyone remembers the person who stayed calm.","You’re part of something that works because of people like you.","Today’s small effort is tomorrow’s easy day.","Be proud of the problems you’ve already solved.","It takes a team. Thank yours.","Steve’s secret: turn up, be decent, do the work.","One honest “I don’t know” builds more trust than a confident guess.","Enjoy the small stuff: a good coffee, a closed ticket, a quiet inbox.","You’re allowed to take credit for your good ideas.","Take pride in the way you treat people.",
+"A job well done is its own reward, but a thank-you doesn’t hurt.","Every ending is a new beginning. Steve’s is just a very good one.","You can’t fix everything today. Fix the right thing.","Say the nice thing out loud.","Keep going. The queue always empties eventually.","Teaching someone else is the best way to learn it yourself.","A good day is mostly about good company.","Look after yourself like you look after everyone’s laptop.","Plan for the best, document for the rest.","You’re the reason someone’s Monday went smoothly.",
+"Be the steady voice in the room.","Today is a good day to start something small.","A kind word in a stressful moment is worth a lot.","Reflect on what went well this week.","People remember how you made them feel, not how many tickets you closed.","Trust your instincts. They’ve been trained for years.","You’re allowed to ask for help.","Courage is asking the question everyone else is thinking.","Gratitude is the best kind of workaround.","Steve’s legacy is every colleague who learned something from him.",
+"Take it one ticket at a time.","Even the longest queue is made of single tasks.","Do something today that your future self will appreciate.","Good things take time. So do good systems.","You’ve got a good team behind you. Lean on it.","Be curious about the person on the other end of the call.","It’s fine to start again. Many a great fix began that way.","Acknowledge effort, not just outcomes.","You’ve earned today’s small celebration, whatever it is.","Give someone the benefit of the doubt today.",
+"Enjoy the journey as much as the destination. Steve certainly has.","There’s always room to learn, even after decades.","Stay generous with your knowledge.","The best compliment is being asked for your opinion.","Make today a little kinder than yesterday.","You’re building something good, one day at a time.","Tackle the thing you’ve been putting off. It’s smaller than it looks.","Stay positive. Most problems are smaller in the morning.","Your effort is noticed more than you realise.","Share a laugh at work today.",
+"Smile on a call today. They can hear it.","Look for the good in the day, however small.","Great work often looks like nothing going wrong.","You’re good at this. Keep reminding yourself.","Be patient with yourself while you learn.","A team that laughs together fixes things together.","Be the reason someone feels welcome here.","Steve’s final stretch is a good time to say thanks in person.","You’re doing important work, even when it feels routine.","Take a moment to appreciate how far we’ve come.",
+"Every day is a good day to be helpful.","Support each other. It always pays off.","Aim to leave every conversation on a high.","Say yes to the coffee invitation.","Make a memory with the team before March.","Appreciate the people who make hard days easier.","Thank Steve in your own words before the 26th.","Look forward to something this week.","You’re one day closer to the weekend, and to Steve’s very long one.","Today you did enough. Well done."];
+const B=["“I recommend…” Two words that have saved this team from many a bad idea.","The devil’s in the detail. Steve spotted it first.","Steve’s highest praise, delivered with a shrug: “meh.”","Where is the PowerShell course? Steve is still asking.","Who’s done the PowerShell course? Nobody’s sure.","Please QA: two words that have prevented many a Friday disaster.","“Steve, how do we remove that default filter of NCR?” The Power BI question the whole team knows who to ask.","Available on all usual channels.","“We did the SCCM course in 2021 and still haven’t used it.”","“Yeh, I think they might be done.”","Have you built a PowerShell module for that?","“The footy is on tonight, so I should have the report finished.”","“It’s Origin tonight, so I will have that complete.”",
+"A VBScript from 2003 is still running somewhere. Nobody dares touch it.","Every great login script starts as one line of .bat and ends up as four hundred.","From floppy disks to Intune, Steve has supported it all.","Remember when “imaging a PC” meant a stack of CDs and a free afternoon?","ICL, Computer Branch, Teams: Steve has seen the lot.","Windows XP outlived every promise to retire it. Steve outlasted XP.","The humble .bat file: undefeated since forever.","A mapped drive letter is a promise that you’ll remember what it was.","Group Policy applies in ninety minutes, or ten seconds, or never.","gpupdate /force: the digital equivalent of shaking the vending machine.","Active Directory has more history than most museums.","Dial-up modems taught patience. Desktop support kept it going.","Y2K came and went, and every tech got a quiet pat on the back.","Windows 7 end of support: the day every old PC suddenly became urgent.","Internet Explorer 6 deserves a small moment of silence. Only a small one.","The first rule of Tier 2: someone has already tried turning it off and on.","“Works on my machine” is not a resolution code.","Most printer problems are solved by a different printer.","Clear the cache. Then clear it again, properly.","Documentation is a love letter to the next person on shift.","A good ticket note is worth ten phone calls.","Escalate with the details, not just the drama.","The best fix is the one you only have to do once.","Script it once, laugh forever. Script it twice, call it a module.","Anything done three times is a script waiting to happen.","Always check the event log. It knows more than the user does.","Safe mode: where hope and troubleshooting meet.","CD-ROM drives, parallel ports and floppy disks: Steve remembers them all.","Remote Assistance: the best way to see what “it just stopped” means.","PXE boot: three letters that either save or ruin your day.","A reboot is not a fix, but it makes a fantastic first impression.","A bad cable beats a bad driver more often than anyone admits.","If the user says “nothing changed”, something changed.","Always ask: what did you do just before it broke?","There’s no such thing as a quick “just one thing” request.","Dual monitors: the secret to productivity and loud arguments.","Every desktop tech has a drawer of mystery cables. Respect the drawer.","ICL was a British name on computers around the world. Steve remembers when.","Novell logins, Lotus Notes, Windows NT: the early days of enterprise IT.","Windows 95 came on a stack of floppies. We called that progress.","Sysprep: the great reset button for imaging fans.","Task Scheduler quietly runs the world’s most forgotten scripts.","Regedit: powerful, terrifying, occasionally necessary.","Back up before you touch the registry. Always.","Teams meetings begin with “Can you hear me?” and end with “You’re on mute.”","The Windows 11 upgrade is easier if you ask the right questions first.","Autopilot is lovely until the hardware hash isn’t.","Intune: it’ll apply when it applies.","SCCM: still going, still quietly useful, still in the cupboard.","Patch Tuesday waits for no one, and in Australia it lands on a Wednesday.","Every environment has one machine nobody is allowed to reboot.","If you can’t remember why a service is running, it’s probably important.","The best troubleshooting tool is a good question.","A clean build solves problems and creates new ones in equal measure.","Most “slow PC” tickets are one browser with sixty tabs.","“Have you tried another port?” is a legitimate and humble opener.","Password resets: the unglamorous heroes of IT.","Multi-factor prompts: the only knock at the door users expect.","Naming conventions are a promise we make to our future selves.","A well-named file is its own documentation.","If it’s not in the knowledge base, it’s a rumour.","Version control isn’t just for developers. Ask anyone with “final_v7_REAL.docx”.","Tier 2 is where the tickets get interesting and the coffee gets stronger.","Good support is invisible. That’s the point.","Every “urgent” deserves a calm, steady reply. That’s professionalism.","Some users are lovely. Remember them on the hard days.","BitLocker recovery keys: always findable, never when you need them.","A good wiki is worth a hundred tribal secrets.","Test on one machine before deploying to eight hundred.","Pilot groups exist for a reason. Use them.","It worked on the test VM. Cue the music.","Keep calm and read the error message. It’s often helpful.","Error 0x80070005: classic access denied, still going strong.","Event ID 4624 has more stories than a novel.","A tidy network cupboard is a sign of a tidy mind.","Label your cables. Thank yourself later.","Wi-Fi problems are rarely the Wi-Fi.","It’s always DNS, except when it isn’t. Then it’s still DNS.","Check the simple things first: power, cable, plug, reboot.","Asset tags: tiny stickers holding the entire inventory together.","A warranty claim is just a long-term relationship with a courier.","A spare laptop in the cupboard makes you a hero.","Windows updates: a lesson in trust.","Driver versions matter. So does the date on the driver.","Never trust a progress bar. Trust a log file.","“Percent complete” is a creative writing exercise.","Command Prompt, PowerShell, Terminal: same joy, nicer font.","A good one-liner is a thing of beauty.","Get-Help is the most underrated cmdlet.","Pipe it, filter it, export it. Three steps to calm.","Test with -WhatIf. Your future self will thank you.","Select-Object has saved more time than coffee has.","If there’s a GUI, there’s probably a cmdlet underneath.","Comment your code. Future you is a stranger.","Run the script in a test OU first.","One tiny typo in a script makes for a very big story.","Excel is just a database with ambition.","CSV files: the universal language of IT, spoken badly.","Report requests are always bigger than the first email said.","Change management: the art of asking before breaking things.","A good rollback plan is a happy rollback plan.","Good IT is mostly good communication.","The best admins never stop learning, and Steve never has.","Every close note is a tiny story with a happy ending.","Someone’s printer is jammed. Someone is waiting. Be the hero.","Handover notes: the real MVP of the afternoon shift.","One day the whole fleet will be on Windows 11. Probably."];
+const S=Date.UTC(2026,10,30),O1=Date.UTC(2027,2,26),O2=Date.UTC(2027,8,3),DAY=864e5,W=160,H=80,C=6;
+const LINES=[["HAPPY LAST DAY",1,"#fff7e0"],["IN THE OFFICE",1,"#fff7e0"],["STEVE!",1.45,"#ffd45e"]];
+const $=id=>document.getElementById(id),dd=(a,b)=>Math.round((b-a)/DAY);
+const fmt=t=>new Date(t).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+function wk(f,t){let c=0;for(let x=f+DAY;x<=t;x+=DAY){const g=new Date(x).getUTCDay();if(g&&g<6)c++}return c}
+function today(){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+let now=today(),IMG,ORD,back=0;
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function order(seed){const r=rng(seed),a=Array.from({length:W*H},(_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* one scene, drawn at any size: dusk sky, setting sun, layered hills, birds */
+function scene(g,w,h){const u=h/480;
+const gr=g.createLinearGradient(0,0,0,h);[[0,"#1b2a6b"],[.35,"#7a3f9d"],[.62,"#f0646b"],[.82,"#ffb347"],[1,"#ffe08a"]].forEach(([o,c])=>gr.addColorStop(o,c));
+g.fillStyle=gr;g.fillRect(0,0,w,h);
+const r=rng(7);g.fillStyle="#fff";for(let k=0;k<50;k++){g.globalAlpha=.4+r()*.6;g.fillRect(r()*w,r()*h*.4,Math.max(1,3*u),Math.max(1,3*u))}g.globalAlpha=1;
+const sx=w/2,sy=h*.74,rg=g.createRadialGradient(sx,sy,0,sx,sy,h*.55);
+rg.addColorStop(0,"rgba(255,244,190,.95)");rg.addColorStop(.25,"rgba(255,200,110,.55)");rg.addColorStop(1,"rgba(255,160,90,0)");
+g.fillStyle=rg;g.fillRect(0,0,w,h);
+g.fillStyle="#fff3c4";g.beginPath();g.arc(sx,sy,h*.17,0,7);g.fill();
+g.fillStyle="rgba(255,190,200,.35)";
+[[.2,.3,.12],[.78,.24,.1],[.62,.46,.08]].forEach(([x,y,s])=>{for(let k=0;k<4;k++){g.beginPath();g.ellipse(w*(x+k*s*.35),h*(y+(k%2)*.015),w*s*.5,h*.03,0,0,7);g.fill()}});
+[["#6b3a74",.76,.05,3,.8],["#3d2a63",.84,.045,7,1.4],["#1d1f4a",.92,.035,11,2.1]].forEach(([c,b,a,s,f])=>{
+g.fillStyle=c;g.beginPath();g.moveTo(0,h);
+for(let x=0;x<=w;x+=Math.max(2,w/240))g.lineTo(x,h*b+Math.sin(x/w*6*f+s)*h*a+Math.sin(x/w*13+s*2)*h*a*.3);
+g.lineTo(w,h);g.fill()});
+g.strokeStyle="#2a1b4d";g.lineWidth=Math.max(1,3*u);g.lineCap="round";
+[[.24,.6,1],[.31,.54,.8],[.7,.57,.9],[.76,.64,.7]].forEach(([x,y,s])=>{const bx=w*x,by=h*y,d=h*.025*s;
+g.beginPath();g.moveTo(bx-d,by-d*.5);g.quadraticCurveTo(bx-d*.4,by-d*.9,bx,by);g.quadraticCurveTo(bx+d*.4,by-d*.9,bx+d,by-d*.5);g.stroke()})}
+/* shared text layout: the name is larger and gold */
+function layout(g,w,h){g.font="bold 100px Arial,Helvetica,sans-serif";
+const k=Math.min(h*.13,...LINES.map(([t,f])=>(w*.88)/(g.measureText(t).width/100*f)));
+let tot=0;const it=LINES.map(([t,f,c])=>{const sz=k*f;tot+=sz*1.2;return{t,sz,c,h:sz*1.2}});
+let y=h*.36-tot/2;it.forEach(o=>{o.y=y+o.h/2;y+=o.h});
+return{it,y0:h*.36-tot/2-k*.25,y1:h*.36+tot/2+k*.25}}
+/* low-res version for the daily pixel reveal: the same scene, crisp pixel text */
+function build(){
+const t=document.createElement("canvas");t.width=W;t.height=H;const g=t.getContext("2d",{willReadFrequently:true});
+scene(g,W,H);const b=g.getImageData(0,0,W,H).data;
+g.clearRect(0,0,W,H);const L=layout(g,W,H);g.textAlign="center";g.textBaseline="middle";
+L.it.forEach(o=>{g.font="bold "+o.sz+"px Arial,Helvetica,sans-serif";g.fillStyle=o.c;g.fillText(o.t,W/2,o.y)});
+const a=g.getImageData(0,0,W,H).data,m=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&a[(j*W+i)*4+3]>120,o=[];
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=(j*W+i)*4;let c;
+if(m(i,j))c=[a[p],a[p+1],a[p+2]];
+else{c=[b[p],b[p+1],b[p+2]];
+
+if(m(i-1,j)||m(i+1,j)||m(i,j-1)||m(i,j+1)||m(i-1,j-1)||m(i+1,j+1))c=[18,14,40]}
+o.push(c.map(Math.round))}
+return o}
+/* full-resolution final image */
+function hd(cv){const w=cv.width=1920,h=cv.height=960,g=cv.getContext("2d");cv.style.imageRendering="auto";
+scene(g,w,h);const L=layout(g,w,h);
+
+g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";g.strokeStyle="rgba(18,14,40,.9)";
+L.it.forEach(o=>{g.font="bold "+o.sz+"px Arial,Helvetica,sans-serif";g.lineWidth=o.sz/7;g.strokeText(o.t,w/2,o.y);g.fillStyle=o.c;g.fillText(o.t,w/2,o.y)})}
+function paint(cv,n,prev){cv.width=W*C;cv.height=H*C;cv.style.imageRendering="pixelated";
+const g=cv.getContext("2d"),cs=getComputedStyle(document.documentElement),h1=cs.getPropertyValue("--hid").trim(),h2=cs.getPropertyValue("--hid2").trim();
+const img=IMG||(IMG=build()),ord=ORD||(ORD=order(11)),rev=new Uint8Array(W*H);
+for(let k=0;k<n;k++)rev[ord[k]]=k>=prev?2:1;
+g.strokeStyle="rgba(255,255,255,.95)";
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const id=j*W+i,v=rev[id];
+g.fillStyle=v?"rgb("+img[id]+")":((i+j)&1?h1:h2);g.fillRect(i*C,j*C,C,C);
+if(v==2)g.strokeRect(i*C+.5,j*C+.5,C-1,C-1)}}
+const TAU=Math.PI*2,ST=TAU/12,IP=["✨","🌟","☀️","💪","🎉","🙌"],IT=["💻","🖨️","🔧","🔌","⌨️","🖱️"],mem={};
+let rot=0,busy=false;
+const dk=t=>new Date(t).toISOString().slice(0,10);
+function used(){try{const s=JSON.parse(localStorage.getItem("wow-spins-v2"));if(s&&s[dk(now)]!=null)return s[dk(now)]}catch(e){}return mem[dk(now)]||0}
+function setUsed(n){mem[dk(now)]=n;try{const s=JSON.parse(localStorage.getItem("wow-spins-v2"))||{};s[dk(now)]=n;localStorage.setItem("wow-spins-v2",JSON.stringify(s))}catch(e){}}
+function wheel(){const g=$("wc").getContext("2d"),R=300;g.clearRect(0,0,600,600);
+for(let i=0;i<12;i++){const a=rot+i*ST;g.beginPath();g.moveTo(R,R);g.arc(R,R,R-4,a,a+ST);g.closePath();
+g.fillStyle=i%2?(i%4==1?"#e0a21a":"#c98b0c"):(i%4==0?"#0f8b85":"#0a6e69");g.fill();
+g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=3;g.stroke();
+g.save();g.translate(R,R);g.rotate(a+ST/2);g.translate(R*.68,0);g.rotate(-(a+ST/2));
+g.font="54px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText((i%2?IT:IP)[i>>1],0,0);g.restore()}
+g.beginPath();g.arc(R,R,46,0,7);g.fillStyle="#12262b";g.fill();
+g.fillStyle="#fff";g.font="bold 26px Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("WIT",R,R)}
+function showAff(){const lk=dd(S,now)<1,di=Math.max(0,dd(S,now)-1),n=lk?0:used(),R=$("rv");R.innerHTML="";
+[[A,"Good vibes"],[B,"Tier 2"]].slice(0,n).forEach(([L,t])=>{const q=document.createElement("blockquote"),s=document.createElement("small");s.textContent=t;q.append(s,L[di%L.length]);R.append(q)});
+$("sl").textContent=lk?"The wheel opens tomorrow, 1 Dec. Two spins a day from then.":n>=2?"All spins used for today. Back tomorrow!":(2-n)+(n?" spin":" spins")+" left today";
+$("sp").disabled=busy||lk||n>=2}
+function hist(){const dn=dd(S,now),di=dn-1,n=used();let o="";
+for(let d=di;d>=0;d--){const L=[A,B].slice(0,d==di?n:2);if(!L.length)continue;
+o+='<div class="he"><b>'+(d==di?"Today":new Date(S+(d+1)*DAY).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"}))+"</b>"+L.map(x=>"<p>"+x[d%x.length]+"</p>").join("")+"</div>"}
+$("hs").innerHTML=o||"<p>Nothing here yet. Spin the wheel!</p>"}
+function spin(){const n=used();if(busy||dd(S,now)<1||n>=2)return;busy=true;$("sp").disabled=true;
+const i=n+2*Math.floor(Math.random()*6),want=(((-Math.PI/2-(i+.5+(Math.random()-.5)*.6)*ST)%TAU)+TAU)%TAU,
+cur=rot%TAU,end=rot+TAU*5+((want-cur+TAU)%TAU),r0=rot,t0=performance.now(),
+D=matchMedia("(prefers-reduced-motion: reduce)").matches?500:4200;
+(function f(t){const k=Math.min(1,(t-t0)/D);rot=r0+(end-r0)*(1-Math.pow(1-k,3));wheel();
+if(k<1)requestAnimationFrame(f);else{rot=end%TAU;busy=false;setUsed(n+1);showAff();if(!$("hs").hidden)hist()}})(t0)}
+$("sp").addEventListener("click",spin);$("wc").addEventListener("click",spin);
+$("hb").addEventListener("click",()=>{const h=$("hs");h.hidden=!h.hidden;$("hb").textContent=h.hidden?"History":"Hide history";if(!h.hidden)hist()});
+wheel();
+function counter(k,target,words){
+const d=dd(now,target);$("n"+k).textContent=d>0?d:(d==0?"Today":"Done");
+$("l"+k).textContent=d>0?(d==1?"day to go":"days to go")+" "+words[0]:(d==0?words[1]:words[2]);
+$("d"+k).textContent=fmt(target)+(d>0?" · "+wk(now,target)+" weekdays left":"")}
+function render(){
+
+counter(1,O1,["until the last day in the office","Last day in the office!","Last day in the office: done."]);
+counter(2,O2,["until the final day","Final day!","Retired. Well played, Steve."]);
+showAff();
+const total=W*H,T=dd(S,O1),d=Math.min(dd(S,now),T),f=k=>Math.min(1,k/T),
+n=dd(S,now)<0?0:Math.round(total*f(d)),prev=d>0?Math.round(total*f(d-1)):0;
+if(n>=total)hd($("cv"));else paint($("cv"),n,prev);
+$("pt").textContent=n>=total?"The big reveal":"Mystery picture: complete by 26 March";
+$("pi").textContent=n==0?"The picture is blank until Day 1 starts tomorrow, 1 Dec.":(n>=total?"Fully revealed. Thanks for everything, Steve.":"Day "+d+" of "+T+": "+n.toLocaleString("en-AU")+" of "+total.toLocaleString("en-AU")+" pixels revealed ("+Math.round(n/total*100)+"%). Today’s new pixels have a white outline.")}
+
+
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+render();
+</script></body></html>
