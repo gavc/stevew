@@ -34,11 +34,58 @@ blockquote+blockquote{margin-top:16px;padding-top:16px;border-top:1px solid var(
 #rv{margin-top:8px}#rv blockquote small{display:block;font:600 .8rem system-ui,sans-serif;color:var(--gold);margin-bottom:2px}
 #hs{margin-top:14px;max-height:340px;overflow:auto;border-top:1px solid var(--line)}
 .he{padding:10px 0;border-bottom:1px solid var(--line)}.he p{margin:4px 0 0}
+#mo{position:fixed;inset:0;background:rgba(5,10,12,.7);display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:50;overflow:auto}
+#mo[hidden]{display:none}
+.mw{width:min(100%,780px);margin:auto}
+.win{border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55);font:13px/1.45 "Segoe UI",system-ui,sans-serif;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.win{animation:none}}
+.tbar{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:12px}.tbar b{font-weight:400;flex:1}
+.tbar button{background:none;border:0;color:inherit;font-size:14px;cursor:pointer;padding:2px 8px;margin:0}
+.ic{width:14px;height:14px;border-radius:3px;display:inline-block}
+.mbar{display:flex;gap:16px;padding:4px 12px;font-size:12px;overflow-x:auto}
+.tools,.tabs{padding:4px 12px;font-size:12px}.tools{display:flex;gap:16px}.go{color:#0a7a0a;font-weight:600}
+.cd{display:flex;font:13px/1.55 Consolas,"Cascadia Mono",Menlo,monospace;max-height:40vh;min-height:90px;overflow:auto}
+.ln{padding:8px 8px 8px 10px;text-align:right;color:#8a8a8a;white-space:pre;user-select:none}.cs{padding:8px 10px;white-space:pre;flex:1}
+.out{font:13px/1.5 Consolas,"Cascadia Mono",Menlo,monospace;padding:10px 12px;white-space:pre-wrap;min-height:84px;max-height:30vh;overflow:auto}
+.c1{color:#008000}.c2{color:#a31515}.c3{color:#001080}.c4{color:#795e26}.c5{color:#0070c1}.c6{color:#0000ff}.c7{color:#098658}
+.ise .tbar,.ise .tabs{background:#dde6f3;color:#1b1b1b}.ise .ic{background:#2b6cc4}.ise .mbar,.ise .tools{background:#f3f6fb;color:#1b1b1b}
+.ise .cd{background:#fff;color:#000}.ise .ln{display:none}
+.ise .c1{color:#006400}.ise .c2{color:#8b0000}.ise .c3{color:#ff4500}.ise .c4{color:#0000ff}.ise .c5{color:#000080}.ise .c6{color:#00008b;font-weight:600}.ise .c7{color:#800080}
+.ise .out{background:#012456;color:#eeedf0}.ise .er{color:#ff6b6b}
+.pbi .tbar{background:#252423;color:#fff}.pbi .ic{background:#f2c811}
+.pbi .mbar{background:#f3f2f1;color:#252423;border-bottom:1px solid #d2d0ce}.pbi .mbar .on{border-bottom:3px solid #f2c811;font-weight:600}
+.fb{display:flex;background:#fff;border-bottom:1px solid #d2d0ce;color:#000}.fb .xx,.fb .vv{padding:8px;color:#605e5c}.fb .vv{color:#107c10}.fb .cd{flex:1;min-width:0}
+.pbi .out{background:#f3f2f1;color:#252423}.pbi .out.bad{background:#fde7e9;color:#a4262c;border-left:4px solid #d13438}
+.pq .tbar{background:#f3f3f3;color:#1b1b1b;border-top:3px solid #f2c811}.pq .ic{background:#f2c811}
+.pq .tabs{background:#fff;color:#444;border-bottom:1px solid #ddd}.pq .cd{background:#fff;color:#000}
+.pq .out{background:#fafafa;color:#107c10;border-top:1px solid #ddd}.pq .out.bad{color:#a4262c}
+.bts{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px;background:#f3f3f3}
+.bts button{background:#f2c811;border:0;padding:4px 18px;border-radius:2px;cursor:pointer;margin:0;color:#111}.bts button:last-child{background:#e1dfdd}
+header{position:relative}header h1{padding-right:46px}
+.cg{position:absolute;top:2px;right:0;width:40px;height:40px;background:none;border:0;color:var(--mut);opacity:.4;font-size:1.5rem;line-height:1;cursor:pointer;padding:0;margin:0;transition:transform .5s,opacity .2s}
+.cg:hover,.cg:focus-visible{opacity:1;transform:rotate(90deg)}
+.pb{display:flex;background:#e9e9e9;min-height:210px}
+.cv{flex:1;padding:12px;background:#fff;margin:10px;border:1px solid #d2d0ce;color:#252423;min-width:0}
+.fp{width:170px;background:#fff;border-left:1px solid #d2d0ce;padding:8px 10px;font-size:12px;color:#252423;overflow:auto;max-height:270px}
+.fh{font-weight:600;margin-bottom:6px}.ft{margin-top:6px;font-weight:600}.fc{padding-left:14px;white-space:nowrap}
+.vt{font-weight:600;margin-bottom:8px}
+.br{display:flex;align-items:center;gap:8px;margin:6px 0}.bn{width:84px;font-size:12px}.bar{flex:1;background:#f3f2f1;height:16px}.bar i{display:block;height:100%;background:#01b8aa}.bv{width:44px;text-align:right;font-size:12px}
+.kv{font-size:3.2rem;font-weight:600;line-height:1.1;color:#01b8aa;text-align:center;margin-top:10px}.kl{text-align:center;font-size:12px;color:#605e5c}
+.gg{height:10px;background:#f3f2f1;margin:14px 10px 4px}.gg i{display:block;height:100%;background:#f2c811}
+.mr{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:14px}
+.tb2{border:1px solid #605e5c;background:#fff;font-size:12px;min-width:84px}.tb2 b{display:block;background:#01b8aa;color:#fff;padding:2px 8px;font-weight:600}.tb2 div{padding:1px 8px}
+.rl{font-size:12px;color:#605e5c;white-space:nowrap}
+@media (max-width:560px){.fp{width:120px}}
+.mf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:#fff}
+#mj{margin:0;font-style:italic;flex:1}
+#mx{background:var(--acc);color:var(--card);border:0;border-radius:20px;padding:8px 18px;font-weight:600;cursor:pointer;margin:0}
 .info{color:var(--mut);font-size:.9rem;margin:12px 0 0}
 details{color:var(--mut);font-size:.9rem}
 input,button{font:inherit;padding:4px 8px;margin-right:6px}
 </style></head><body><main>
 <header>
+<button id="cg" class="cg" aria-label="Settings">⚙</button>
 <h1>Steve W’s Countdown</h1>
 <p class="sub">Thank you for everything, Steve. Here’s how long we’ve got left to say it.</p>
 </header>
@@ -53,6 +100,7 @@ input,button{font:inherit;padding:4px 8px;margin-right:6px}
 <section class="card"><h2 id="pt"></h2><canvas id="cv" width="960" height="480"></canvas><p class="info" id="pi"></p></section>
 
 </main>
+<div id="mo" hidden role="dialog" aria-modal="true" aria-label="Steve’s code window"><div class="mw"><div id="wn"></div><div class="mf"><p id="mj"></p><button id="mx">Another one</button></div></div></div>
 <script>
 const A=["Small steps still count as progress. Take one today.","You’ve solved harder problems than today’s. You’ve got this.","A good day starts with a good attitude. Choose yours.","Thank someone today. It costs nothing and lands well.","Done is good. Done well is better.","Steve’s career is proof that showing up every day adds up.","Be the colleague you’d want to ring at 4:55 on a Friday.","Your patience is helping someone who has no idea how much.","Take the lunch break. Everything will still be broken afterwards.","Every expert was once a beginner who kept asking questions.",
 "Today’s challenge is tomorrow’s story. Make it a good one.","Kindness is contagious. Pass it on.","You don’t have to know everything, just who to ask.","Mistakes mean you’re doing something. Learn, fix, move on.","Celebrate the quiet wins, like the ticket nobody had to chase.","Decades of experience are hard to replace. Soak up what Steve knows while you can.","Progress, not perfection.","Ask the second question. The answer is often hiding there.","Good teams run on small favours. Do one today.","It’s okay to be proud of work nobody noticed.",
@@ -175,6 +223,138 @@ $("pt").textContent=n>=total?"The big reveal":"Mystery picture: complete by 26 M
 $("pi").textContent=n==0?"The picture is blank until Day 1 starts tomorrow, 1 Dec.":(n>=total?"Fully revealed. Thanks for everything, Steve.":"Day "+d+" of "+T+": "+n.toLocaleString("en-AU")+" of "+total.toLocaleString("en-AU")+" pixels revealed ("+Math.round(n/total*100)+"%). Today’s new pixels have a white outline.")}
 
 
+const SN=[
+["PowerShell",`# Migrate the ICL mainframe to the cloud
+$legacy = Get-Server -Name 'ICL-1983'
+Move-ToCloud -Server $legacy -WhatIf`,`Move-ToCloud : The term 'Move-ToCloud' is not recognized as the name of a cmdlet, function, script file, or operable program.
+    + CategoryInfo          : ObjectNotFound: (Move-ToCloud:String) [], CommandNotFoundException`,"Steve remembers when “the cloud” was a mainframe in a cold room."],
+["PowerShell",`# Join the Mac to the domain
+Add-Computer -ComputerName 'Steves-MacBook' -DomainName 'corp.local'`,`Add-Computer : Computer 'Steves-MacBook' failed to join domain 'corp.local' from its current workgroup 'WORKGROUP' with following error message: The specified domain either does not exist or could not be contacted.`,"The Mac has never heard of Active Directory and is not sorry."],
+["PowerShell",`# Count the spreadsheets that run this company
+$sheets = Get-ChildItem -Path 'S:\\' -Filter *.xls* -Recurse
+"Found $($sheets.Count) spreadsheets. Critical systems: all of them."`,`Get-ChildItem : Access to the path 'S:\\Finance\\Do not touch.xlsx' is denied.`,"Excel: the only database with a ribbon, and the only ERP with a fill colour."],
+["PowerShell",`# Convert 400 lines of VBScript to PowerShell
+$vbs = Get-Content '.\\login.vbs'
+$vbs | ConvertTo-PowerShell -Magic`,`ConvertTo-PowerShell : The term 'ConvertTo-PowerShell' is not recognized as the name of a cmdlet, function, script file, or operable program.`,"Some login scripts outlive their authors, their servers and their purpose."],
+["PowerShell",`# Retire logon.bat
+Remove-Item 'logon.bat'
+# ...restored after the first complaint
+Restore-Item 'logon.bat'`,"","The .bat file has outlasted every plan to replace it."],
+["PowerShell",`$course = Find-Course -Name 'The PowerShell Course'
+if (-not $course) { Write-Host 'Where is the PowerShell course?' }
+Get-Colleague | Where-Object { $_.DoneTheCourse }`,`Get-Colleague : Cannot find any colleague matching 'DoneTheCourse -eq $true'.`,"Who’s done the PowerShell course? Nobody can confirm."],
+["PowerShell",`# Steve's code review
+if ($script.Quality -eq 'meh') { Write-Output 'I recommend...' }
+Invoke-QA -Please`,"","Steve’s three review outcomes: “meh”, “I recommend” and “please QA”."],
+["PowerShell",`Invoke-SCCMCourse -Year 2021 -Completed
+Start-SCCM -Now`,`Start-SCCM : The term 'Start-SCCM' is not recognized as the name of a cmdlet, function, script file, or operable program.`,"Trained in 2021. Deployed in spirit."],
+["PowerShell",`gpupdate /force
+# Applies in ninety minutes, ten seconds or never
+Start-Sleep -Seconds 5400`,"","Group Policy has never once applied when you wanted it to."],
+["PowerShell",`# The oldest fix in the book
+Restart-Computer -Force`,"","Still the best first impression in IT."],
+["PowerShell",`Resolve-DnsName 'the-server-formerly-known-as-prod'
+# It's always DNS`,`Resolve-DnsName : the-server-formerly-known-as-prod : DNS name does not exist`,"It’s always DNS. Even when it isn’t."],
+["PowerShell",`$report = New-Report -Name 'Monthly'
+if (Get-Game -Tonight) { $report.Status = 'Should be finished' }`,"","The report will be finished by the footy. Origin counts double."],
+["PowerShell",`Set-ItemProperty -Path 'HKLM:\\Software\\Steve' -Name LastDay -Value '2027-03-26'
+Stop-Service -Name 'SteveW'`,`Stop-Service : Cannot stop service 'Steve W (SteveW)' because it has dependent services. It can only be stopped if the Force flag is set.`,"The whole team depends on this service. Graceful shutdown scheduled for 26 March."],
+["PowerShell",`Get-Help Steve -Examples`,`Get-Help : Get-Help could not find Steve in a help file in this session.`,"Some knowledge isn’t documented. It’s just Steve."],
+["PowerShell",`# Test first. Steve recommends.
+Remove-Item C:\\Temp\\* -Recurse -WhatIf`,"","-WhatIf: the cheapest insurance in IT."],
+["PowerShell",`$versions = '95','97','2003','2007','2010','2013','2016','365'
+$versions | ForEach-Object { "Excel $_ : new ribbon, same crash" }`,"","Steve has met every version of Excel, and every one of its crashes."],
+["PowerShell",`while ($true) {
+    Write-Output 'Just quickly...'
+    Start-Sleep -Seconds 600
+}`,"","“Just quickly” is a loop with no exit condition. We wouldn’t have it any other way."],
+["Power Query (M)",`let
+    Source = Sql.Database("server", "reports"),
+    Filtered = Table.SelectRows(Source, each [Region] = "NCR"),
+    Fixed = Table.RemoveFilter(Filtered, "NCR")
+in
+    Fixed`,`Expression.Error: The name 'Table.RemoveFilter' wasn't recognized. Make sure it's spelled correctly.`,"“Steve, how do we remove that default filter of NCR?” I recommend the filter pane."],
+["Power Query (M)",`let
+    Source = Excel.Workbook(File.Contents("S:\\Finance\\final_v7_REAL.xlsx")),
+    Data = Source{[Item="Sheet1"]}[Data]
+in
+    Data`,`DataSource.Error: Could not find file 'S:\\Finance\\final_v7_REAL.xlsx'.`,"final_v7_REAL has been the real one since 2014."],
+["Power Query (M)",`let
+    Source = Excel.CurrentWorkbook(){[Name="Sales"]}[Content],
+    Added = Table.AddColumn(Source, "Inc GST", each [Total] * 1.1)
+in
+    Added`,`Expression.Error: The column 'Total' of the table wasn't found.`,"Someone renamed the column. It was a Tuesday."],
+["Power Query (M)",`// Works on the Mac. Probably.
+let
+    Source = Excel.CurrentWorkbook(){[Name="MacTable"]}[Content]
+in
+    Source`,`Expression.Error: The key didn't match any rows in the table.`,"Mac Excel and Windows Excel: same name, different sense of humour."],
+["Power Query (M)",`let
+    Typed = Table.TransformColumnTypes(Source, {{"Hours", type number}})
+in
+    Typed`,`DataFormat.Error: We couldn't convert to Number.
+Details:
+    N/A`,"N/A is not a number, but it is a very popular value."],
+["Power Query (M)",`let
+    Source = Web.Contents("https://reports.example.com/steves-report")
+in
+    Source`,`DataSource.Error: Web.Contents failed to get contents from 'https://reports.example.com/steves-report' (404): Not Found`,"Dataset refresh failed. Please try again. Please QA."],
+["DAX",`// Measure
+Steve Wisdom = CALCULATE([Experience], ALL(Years))`,"","ALL years. Every one of them."],
+["DAX",`Mood = [Meh] + 1
+Meh = [Mood] - 1`,`A circular dependency was detected: Measures[Mood], Measures[Meh], Measures[Mood].`,"Meh depends on Mood, and Mood depends on Meh. Peak Power BI."],
+["DAX",`// Measure
+Closed By Agent = CALCULATE(COUNTROWS(Tickets), Tickets[Status] = "Closed")`,"","Steve tops the chart. Every chart. Every month.",{f:[["Tickets",["Closed By Agent*+","Agent+","Status","Region"]],["Agents",["Name","Team"]]],v:["bars","Closed By Agent",[["Steve",4812],["Agent B",3120],["Agent C",2745],["Agent D",1980],["Agent E",1311]]]}],
+["DAX",`Steve Tickets = CALCULATE([Closed By Agent], Agents[Name] = "Steve")`,`A table of multiple values was supplied where a single value was expected.`,"Relationship status in Model view: it’s complicated.",{f:[["Agents",["Name+","Team"]],["Tickets",["Agent","Closed By Agent*"]],["Calendar",["Date","Month"]]],v:["model",[["Agents",["Name","Team"]],["Tickets",["Agent","Date","Status"]],["Calendar",["Date","Month"]]],["1 ───── *","* ───── 1"]]}],
+["DAX",`// Last day in the office
+Days To Go = DATEDIFF(TODAY(), DATE(2027, 3, 26), DAY)`,"","Refreshes every day without anyone clicking Refresh. Steve approves.",{f:[["Steve",["Days To Go*+","Last Day"]]],v:["card","Days To Go"]}],
+["DAX",`Closed = Tickets[Closed]`,`The expression refers to multiple columns. Multiple columns cannot be converted to a scalar value.`,"Multiple columns cannot be converted to a scalar value. Neither can Steve."]
+];
+const HL={ps:[[/#.*$/,"c1"],[/'[^']*'|"[^"]*"/,"c2"],[/\$[\w:?]+/,"c3"],[/\b[A-Z][A-Za-z]+-[A-Z][A-Za-z]+\b/,"c4"],[/\s-[A-Za-z]+/,"c5"],[/\b(?:if|else|while|foreach|function|not)\b/,"c6"],[/\b\d+\b/,"c7"]],
+m:[[/\/\/.*$/,"c1"],[/"[^"]*"/,"c2"],[/\b(?:let|in|each|type|if|then|else)\b/,"c6"],[/\b[A-Z]\w*\.[A-Z]\w+\b/,"c4"],[/\[[^\]]*\]/,"c3"],[/\b\d+(?:\.\d+)?\b/,"c7"]],
+dax:[[/\/\/.*$/,"c1"],[/"[^"]*"/,"c2"],[/\b[A-Z][A-Z0-9.]+(?=\()/,"c4"],[/\[[^\]]*\]/,"c3"],[/\b\d+\b/,"c7"]]};
+const TH={ps:{c:"ise",t:"Windows PowerShell ISE",m:["File","Edit","View","Tools","Debug","Add-ons","Help"],f:"SteveW.ps1"},
+dax:{c:"pbi",t:"SteveW.pbix - Power BI Desktop",m:["File","Home","Insert","Modeling","View","Help"]},
+m:{c:"pq",t:"Advanced Editor",m:[],f:"Steve’s Query"}};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function hl(t,R){const f=document.createDocumentFragment(),re=new RegExp(R.map(r=>"("+r[0].source+")").join("|"),"g");let p=0,m;
+while((m=re.exec(t))){if(m.index>p)f.append(t.slice(p,m.index));f.append(el("span",R[m.slice(1).findIndex(x=>x!=null)][1],m[0]));p=re.lastIndex}
+if(p<t.length)f.append(t.slice(p));return f}
+let deck=[],tmr;
+function next(){if(!deck.length)deck=SN.map((_,i)=>i).sort(()=>Math.random()-.5);return SN[deck.pop()]}
+function closeWin(){clearInterval(tmr);$("mo").hidden=true;document.body.style.overflow="";$("cg").focus()}
+function pbi(d){const b=el("div","pb"),cv=el("div","cv"),fp=el("div","fp"),v=d.v;
+fp.append(el("div","fh","Data"));
+d.f.forEach(([t,cols])=>{fp.append(el("div","ft","▾ ▦ "+t));cols.forEach(c=>fp.append(el("div","fc",(c.includes("+")?"☑ ":"☐ ")+(c.includes("*")?"▤ ":"")+c.replace(/[*+]/g,""))))});
+if(v[0]=="bars"){cv.append(el("div","vt",v[1]));const mx=Math.max(...v[2].map(x=>x[1]));
+v[2].forEach(([n,x])=>{const r=el("div","br"),bar=el("div","bar"),f=el("i");f.style.width=(x/mx*100)+"%";bar.append(f);r.append(el("span","bn",n),bar,el("span","bv",x.toLocaleString("en-AU")));cv.append(r)})}
+else if(v[0]=="card"){const days=Math.max(0,dd(now,O1)),p=Math.min(100,Math.max(0,Math.round((1-days/dd(S,O1))*100))),g=el("div","gg"),f=el("i");f.style.width=p+"%";g.append(f);
+cv.append(el("div","kv",String(days)),el("div","kl",v[1]),g,el("div","kl",p+"% of the way to the last day"))}
+else{cv.append(el("div","vt","Model view"));const row=el("div","mr");
+v[1].forEach(([t,cols],i)=>{if(i)row.append(el("div","rl",v[2][i-1]));const bx=el("div","tb2");bx.append(el("b","",t));cols.forEach(c=>bx.append(el("div","",c)));row.append(bx)});cv.append(row)}
+b.append(cv,fp);return b}
+function openWin(s){clearInterval(tmr);
+const k=s[0]=="PowerShell"?"ps":s[0]=="DAX"?"dax":"m",T=TH[k],R=HL[k],w=el("div","win "+T.c),tb=el("div","tbar"),x=el("button","","✕");
+x.setAttribute("aria-label","Close window");x.onclick=closeWin;tb.append(el("i","ic"),el("b","",T.t),x);w.append(tb);
+if(T.m.length){const mb=el("div","mbar");T.m.forEach(n=>mb.append(el("span",n=="Modeling"?"on":"",n)));w.append(mb)}
+if(k=="ps")w.append(Object.assign(el("div","tools"),{}),el("div","tabs",T.f+"*"));
+if(k=="ps"){const tl=w.querySelector(".tools");tl.append(el("span","go","▶ Run Script"),el("span","","■ Stop"),el("span","","New   Open   Save"))}
+if(k=="m")w.append(el("div","tabs",T.f));
+const ln=el("div","ln"),cs=el("div","cs"),cd=el("div","cd");cd.append(ln,cs);
+if(k=="dax"){const fb=el("div","fb");fb.append(el("span","xx","✕"),el("span","vv","✓"),cd);w.append(fb);if(s[4])w.append(pbi(s[4]))}else w.append(cd);
+const out=el("div","out");w.append(out);
+if(k=="m"){const bt=el("div","bts");["Done","Cancel"].forEach(n=>{const b=el("button","",n);b.onclick=closeWin;bt.append(b)});w.append(bt)}
+$("wn").replaceChildren(w);$("mj").textContent="";$("mo").hidden=false;document.body.style.overflow="hidden";$("mx").focus();
+const L=s[1].split("\n"),E=s[2]?s[2].split("\n"):[],fast=matchMedia("(prefers-reduced-motion: reduce)").matches;let i=0;
+const show=()=>{if(k=="ps"){const p=(t,c)=>out.append(el("div",c||"",t));p("PS C:\\Users\\Steve> .\\SteveW.ps1");E.forEach(t=>p(t,"er"));p("PS C:\\Users\\Steve> _")}
+else{out.className="out "+(E.length?"bad":"ok");out.textContent=E.length?(k=="dax"?"⚠ ":"✗ ")+E.join("\n"):(k=="dax"?"✓ Measure updated.":"✓ No syntax errors have been detected.")}
+$("mj").textContent=s[3]};
+tmr=setInterval(()=>{if(i<L.length){const d=el("div");d.append(hl(L[i]||" ",R));cs.append(d);ln.textContent+=(i+1)+"\n";i++;return}
+clearInterval(tmr);tmr=setTimeout(show,fast?1:450)},fast?1:90)}
+$("cg").addEventListener("click",()=>openWin(next()));
+$("mx").addEventListener("click",()=>openWin(next()));
+$("mo").addEventListener("click",e=>{if(e.target==$("mo"))closeWin()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("mo").hidden)closeWin()});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
 render();
 </script></body></html>
